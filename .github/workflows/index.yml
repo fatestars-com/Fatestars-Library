@@ -29,7 +29,7 @@ jobs:
     outputs:
       entries: ${{ steps.c.outputs.entries }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 2
       - id: c
@@ -47,17 +47,18 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 120
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - uses: actions/setup-python@v5
+          package-manager-cache: false
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
-      - uses: astral-sh/setup-uv@v5
-      - uses: actions/setup-go@v5
+      - uses: astral-sh/setup-uv@v10
+      - uses: actions/setup-go@v7
         with:
           go-version: "1.23"
           cache: false
@@ -68,7 +69,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ENTRIES: ${{ needs.changed.outputs.entries }}
         run: ./scripts/trial-build.ps1 -Entries $env:ENTRIES -Out trial-results.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: trial-results
           path: trial-results.json
@@ -80,11 +81,12 @@ jobs:
     if: always() && needs.changed.result == 'success'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - uses: actions/download-artifact@v4
+          package-manager-cache: false
+      - uses: actions/download-artifact@v8
         if: needs.trial-build.result == 'success'
         with:
           name: trial-results
