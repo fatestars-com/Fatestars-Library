@@ -20,7 +20,7 @@
     "source": { "type": "source" },
     "build": [
       "curl.exe -fLsS --retry 3 https://phet.colorado.edu/sims/html/build-a-molecule/1.0.27/build-a-molecule_en.html -o index.html",
-      "powershell.exe -NoProfile -NonInteractive -Command \"if ((Get-FileHash -Algorithm SHA256 -LiteralPath index.html).Hash -ne 'F5DC084FE01488F05B0ED928DF5094891E90308B705F8887CE4369B67CB0909A') { exit 1 }\""
+      "powershell.exe -NoProfile -NonInteractive -Command \"$ErrorActionPreference='Stop'; $digest=[Security.Cryptography.SHA256]::Create().ComputeHash([IO.File]::ReadAllBytes('index.html')); if ([BitConverter]::ToString($digest).Replace('-','') -ne 'F5DC084FE01488F05B0ED928DF5094891E90308B705F8887CE4369B67CB0909A') { exit 1 }\""
     ],
     "output": { "dir": ".", "entry": "index.html", "spa": false }
   },
