@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "TriliumNext__Trilium",
+  "name": "Trilium Notes",
+  "repo": "https://github.com/TriliumNext/Trilium",
+  "description": "层级化的个人知识库，支持富文本、代码笔记、关系图与脚本扩展。",
+  "category": "docs-knowledge",
+  "tags": [
+    "notes",
+    "knowledge-base",
+    "wiki"
+  ],
+  "license": "AGPL-3.0",
+  "track": "release",
+  "submittedBy": "fatestars-com",
+  "status": "active",
+  "recipe": {
+    "schemaVersion": 1,
+    "kind": "native",
+    "source": {
+      "type": "release-asset",
+      "assetPattern": "TriliumNotes-*-windows-x64.zip"
+    }
+  },
+  "subcategory": "笔记",
+  "meta": {
+    "stars": 39451,
+    "pushedAt": "2026-12-13T10:05:39Z",
+    "archived": false,
+    "refreshedAt": "2026-12-13"
+  }
+}

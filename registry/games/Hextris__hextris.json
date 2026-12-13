@@ -1,0 +1,36 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "Hextris__hextris",
+  "name": "Hextris",
+  "repo": "https://github.com/Hextris/hextris",
+  "description": "受俄罗斯方块启发的六边形快节奏益智游戏。",
+  "category": "games",
+  "tags": [
+    "puzzle",
+    "arcade",
+    "html5"
+  ],
+  "license": "GPL-3.0",
+  "track": "commit",
+  "submittedBy": "fatestars-com",
+  "status": "active",
+  "recipe": {
+    "schemaVersion": 1,
+    "kind": "static",
+    "source": {
+      "type": "source"
+    },
+    "output": {
+      "dir": ".",
+      "entry": "index.html",
+      "spa": false
+    }
+  },
+  "subcategory": "益智",
+  "meta": {
+    "stars": 2453,
+    "pushedAt": "2023-05-13T16:26:15Z",
+    "archived": false,
+    "refreshedAt": "2026-12-13"
+  }
+}

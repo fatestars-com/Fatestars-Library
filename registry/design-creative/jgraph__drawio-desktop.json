@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "jgraph__drawio-desktop",
+  "name": "draw.io",
+  "repo": "https://github.com/jgraph/drawio-desktop",
+  "description": "专业的流程图与架构图绘制工具，离线桌面版。",
+  "category": "design-creative",
+  "tags": [
+    "diagram",
+    "flowchart",
+    "uml"
+  ],
+  "license": "GPL-3.0",
+  "track": "release",
+  "submittedBy": "fatestars-com",
+  "status": "active",
+  "recipe": {
+    "schemaVersion": 1,
+    "kind": "native",
+    "source": {
+      "type": "release-asset",
+      "assetPattern": "draw.io-*-windows.zip"
+    }
+  },
+  "subcategory": "流程图",
+  "meta": {
+    "stars": 64411,
+    "pushedAt": "2026-12-03T08:36:01Z",
+    "archived": false,
+    "refreshedAt": "2026-12-13"
+  }
+}

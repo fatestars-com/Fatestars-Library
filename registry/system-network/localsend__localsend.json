@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "localsend__localsend",
+  "name": "LocalSend",
+  "repo": "https://github.com/localsend/localsend",
+  "description": "局域网内跨平台传文件，无需互联网与账号，开箱即用。",
+  "category": "system-network",
+  "tags": [
+    "file-transfer",
+    "lan",
+    "airdrop-alternative"
+  ],
+  "license": "Apache-2.0",
+  "track": "release",
+  "submittedBy": "fatestars-com",
+  "status": "active",
+  "recipe": {
+    "schemaVersion": 1,
+    "kind": "native",
+    "source": {
+      "type": "release-asset",
+      "assetPattern": "*windows-x86-64.zip"
+    }
+  },
+  "subcategory": "文件传输",
+  "meta": {
+    "stars": 103687,
+    "pushedAt": "2026-12-12T22:11:12Z",
+    "archived": false,
+    "refreshedAt": "2026-12-13"
+  }
+}

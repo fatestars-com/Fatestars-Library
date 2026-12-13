@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "CorentinTh__it-tools",
+  "name": "IT Tools",
+  "repo": "https://github.com/CorentinTh/it-tools",
+  "description": "面向开发者的实用小工具合集：编码转换、哈希、UUID、正则、JWT 解析等。",
+  "category": "dev-tools",
+  "tags": [
+    "toolbox",
+    "encoder",
+    "developer"
+  ],
+  "license": "GPL-3.0",
+  "track": "commit",
+  "submittedBy": "fatestars-com",
+  "status": "active",
+  "recipe": {
+    "schemaVersion": 1,
+    "kind": "static",
+    "source": {
+      "type": "source"
+    },
+    "output": {
+      "dir": "dist",
+      "entry": "index.html",
+      "spa": true
+    },
+    "install": [
+      "npx --yes pnpm@9 install --no-frozen-lockfile"
+    ],
+    "build": [
+      "npx --yes pnpm@9 exec vite build"
+    ],
+    "toolchain": {
+      "node": ">=18"
+    }
+  },
+  "subcategory": "工具集",
+  "meta": {
+    "stars": 41492,
+    "pushedAt": "2026-12-10T00:59:13Z",
+    "archived": false,
+    "refreshedAt": "2026-12-13"
+  }
+}

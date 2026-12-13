@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "phetsims__build-a-molecule",
+  "name": "Build a Molecule",
+  "repo": "https://github.com/phetsims/build-a-molecule",
+  "description": "PhET 互动科学模拟：用原子搭建分子，学习化学式与分子结构。",
+  "category": "education",
+  "tags": [
+    "chemistry",
+    "simulation",
+    "science"
+  ],
+  "license": "GPL-3.0",
+  "track": "commit",
+  "submittedBy": "fatestars-com",
+  "status": "needs-recipe",
+  "subcategory": "自然科学",
+  "meta": {
+    "stars": 8,
+    "pushedAt": "2026-10-09T15:12:01Z",
+    "archived": false,
+    "refreshedAt": "2026-12-13"
+  }
+}

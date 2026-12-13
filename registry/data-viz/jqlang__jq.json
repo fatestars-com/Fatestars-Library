@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "jqlang__jq",
+  "name": "jq",
+  "repo": "https://github.com/jqlang/jq",
+  "description": "轻量的命令行 JSON 处理器，可作为数据管道组件对上游 JSON 做过滤与变换。",
+  "category": "data-viz",
+  "tags": [
+    "json",
+    "cli",
+    "data"
+  ],
+  "license": "MIT",
+  "track": "release",
+  "submittedBy": "fatestars-com",
+  "status": "active",
+  "recipe": {
+    "schemaVersion": 1,
+    "kind": "cli",
+    "source": {
+      "type": "release-asset",
+      "assetPattern": "jq-windows-amd64.exe"
+    }
+  },
+  "subcategory": "数据处理",
+  "meta": {
+    "stars": 36642,
+    "pushedAt": "2026-12-11T07:58:59Z",
+    "archived": false,
+    "refreshedAt": "2026-12-13"
+  }
+}

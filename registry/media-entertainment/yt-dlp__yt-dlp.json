@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "yt-dlp__yt-dlp",
+  "name": "yt-dlp",
+  "repo": "https://github.com/yt-dlp/yt-dlp",
+  "description": "功能强大的音视频下载命令行工具，支持上千个站点。",
+  "category": "media-entertainment",
+  "tags": [
+    "video",
+    "downloader",
+    "cli"
+  ],
+  "license": "Unlicense",
+  "track": "release",
+  "submittedBy": "fatestars-com",
+  "status": "active",
+  "recipe": {
+    "schemaVersion": 1,
+    "kind": "cli",
+    "source": {
+      "type": "release-asset",
+      "assetPattern": "yt-dlp.exe"
+    }
+  },
+  "subcategory": "媒体工具",
+  "meta": {
+    "stars": 215165,
+    "pushedAt": "2026-12-13T11:57:05Z",
+    "archived": false,
+    "refreshedAt": "2026-12-13"
+  }
+}

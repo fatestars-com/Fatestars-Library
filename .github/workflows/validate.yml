@@ -1,0 +1,80 @@
+name: 校验组件提交
+
+on:
+  pull_request:
+    paths:
+      - "registry/**"
+      - "schema/**"
+      - "scripts/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Schema / 重复 / 元数据
+    runs-on: ubuntu-latest
+    outputs:
+      entries: ${{ steps.changed.outputs.entries }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: changed
+        name: 找出改动的条目
+        run: |
+          files=$(git diff --name-only --diff-filter=AM "origin/${{ github.base_ref }}...HEAD" -- 'registry/*.json' 'registry/**/*.json' | tr '\n' ',' | sed 's/,$//')
+          [[ "$files" =~ ^[A-Za-z0-9_.,/-]*$ ]] || exit 1
+          echo "entries=$files" >> "$GITHUB_OUTPUT"
+          echo "changed: $files"
+      - name: 校验改动的条目（含 GitHub 远程检查）
+        if: steps.changed.outputs.entries != ''
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ENTRIES: ${{ steps.changed.outputs.entries }}
+        run: |
+          IFS=, read -ra paths <<< "$ENTRIES"
+          node scripts/validate.mjs --remote "${paths[@]}"
+      - name: 校验全部条目（防止重复登记）
+        run: node scripts/validate.mjs
+
+  trial-build:
+    name: Windows 试构建
+    needs: validate
+    if: needs.validate.outputs.entries != ''
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: astral-sh/setup-uv@v5
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+          cache: false
+      - name: 按 recipe 试构建
+        shell: pwsh
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ENTRIES: ${{ needs.validate.outputs.entries }}
+        run: ./scripts/trial-build.ps1 -Entries $env:ENTRIES -Out trial-results.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: trial-results
+          path: trial-results.json

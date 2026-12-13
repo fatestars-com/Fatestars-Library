@@ -1,0 +1,67 @@
+name: Issue 转 PR
+
+# "推荐组件" issues: entries with a recipe become a pull request automatically; link-only
+# submissions are labelled needs-recipe so anyone can claim them from the desktop app.
+on:
+  issues:
+    types: [opened, edited, reopened]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  convert:
+    if: contains(github.event.issue.labels.*.name, 'submission')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: parse
+        name: 解析 issue
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/issue-to-entry.mjs
+      - name: 校验
+        if: steps.parse.outputs.mode == 'pr'
+        run: node scripts/validate.mjs "${{ steps.parse.outputs.path }}"
+      - name: 创建 PR
+        if: steps.parse.outputs.mode == 'pr'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          branch="submission/issue-${{ github.event.issue.number }}"
+          git config user.name "fatestars-bot"
+          git config user.email "bot@fatestars.com"
+          git checkout -B "$branch"
+          git add "${{ steps.parse.outputs.path }}"
+          git commit -m "Add component: ${{ steps.parse.outputs.id }}"
+          git push -f origin "$branch"
+          existing=$(gh pr list --head "$branch" --json number --jq '.[0].number')
+          if [ -z "$existing" ]; then
+            url=$(gh pr create --head "$branch" --base main \
+              --title "Add component: ${{ steps.parse.outputs.id }}" \
+              --body "由 #${{ github.event.issue.number }} 自动生成。Closes #${{ github.event.issue.number }}")
+          else
+            url="https://github.com/${{ github.repository }}/pull/$existing"
+          fi
+          gh issue comment ${{ github.event.issue.number }} --body "已自动生成 PR：$url ，Windows 试构建结果会显示在 PR 的检查中。"
+          gh issue edit ${{ github.event.issue.number }} --remove-label needs-recipe || true
+      - name: 标记待认领
+        if: steps.parse.outputs.mode == 'needs-recipe'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MESSAGE: ${{ steps.parse.outputs.message }}
+        run: |
+          gh label create needs-recipe --color FBCA04 --description "等待有人补充构建配方" 2>/dev/null || true
+          gh issue edit ${{ github.event.issue.number }} --add-label needs-recipe
+          gh issue comment ${{ github.event.issue.number }} --body "$MESSAGE"
+      - name: 回复
+        if: steps.parse.outputs.mode == 'duplicate' || steps.parse.outputs.mode == 'invalid'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MESSAGE: ${{ steps.parse.outputs.message }}
+        run: gh issue comment ${{ github.event.issue.number }} --body "$MESSAGE"

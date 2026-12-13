@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "AppFlowy-IO__AppFlowy",
+  "name": "AppFlowy",
+  "repo": "https://github.com/AppFlowy-IO/AppFlowy",
+  "description": "开源的 Notion 替代品，集文档、看板、数据库于一体，数据完全掌握在自己手里。",
+  "category": "productivity",
+  "tags": [
+    "notes",
+    "kanban",
+    "notion-alternative"
+  ],
+  "license": "AGPL-3.0",
+  "track": "release",
+  "submittedBy": "fatestars-com",
+  "status": "active",
+  "recipe": {
+    "schemaVersion": 1,
+    "kind": "native",
+    "source": {
+      "type": "release-asset",
+      "assetPattern": "*windows*x86_64*.zip"
+    }
+  },
+  "subcategory": "项目管理",
+  "meta": {
+    "stars": 80355,
+    "pushedAt": "2026-12-11T08:25:22Z",
+    "archived": false,
+    "refreshedAt": "2026-12-13"
+  }
+}

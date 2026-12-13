@@ -1,0 +1,36 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "hakimel__reveal.js",
+  "name": "reveal.js",
+  "repo": "https://github.com/hakimel/reveal.js",
+  "description": "用 HTML 制作演示文稿的框架，自带示例幻灯片，可直接在画板中放映。",
+  "category": "docs-knowledge",
+  "tags": [
+    "presentation",
+    "slides",
+    "html"
+  ],
+  "license": "MIT",
+  "track": "commit",
+  "submittedBy": "fatestars-com",
+  "status": "active",
+  "recipe": {
+    "schemaVersion": 1,
+    "kind": "static",
+    "source": {
+      "type": "source"
+    },
+    "output": {
+      "dir": ".",
+      "entry": "index.html",
+      "spa": false
+    }
+  },
+  "subcategory": "演示",
+  "meta": {
+    "stars": 72757,
+    "pushedAt": "2026-09-30T19:38:13Z",
+    "archived": false,
+    "refreshedAt": "2026-12-13"
+  }
+}

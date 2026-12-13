@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "ShareX__ShareX",
+  "name": "ShareX",
+  "repo": "https://github.com/ShareX/ShareX",
+  "description": "免费开源的截图、录屏与文件分享工具，支持丰富的标注与自动化工作流。",
+  "category": "productivity",
+  "tags": [
+    "screenshot",
+    "screen-recorder",
+    "upload"
+  ],
+  "license": "GPL-3.0",
+  "track": "release",
+  "submittedBy": "fatestars-com",
+  "status": "active",
+  "recipe": {
+    "schemaVersion": 1,
+    "kind": "native",
+    "source": {
+      "type": "release-asset",
+      "assetPattern": "*portable*.zip"
+    }
+  },
+  "subcategory": "截图",
+  "meta": {
+    "stars": 42176,
+    "pushedAt": "2026-12-12T06:26:52Z",
+    "archived": false,
+    "refreshedAt": "2026-12-13"
+  }
+}
