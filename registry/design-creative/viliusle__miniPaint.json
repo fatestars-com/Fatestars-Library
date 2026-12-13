@@ -1,0 +1,36 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "viliusle__miniPaint",
+  "name": "miniPaint",
+  "repo": "https://github.com/viliusle/miniPaint",
+  "description": "在线图像编辑器，支持图层、滤镜与常用绘图工具，无需安装即可使用。",
+  "category": "design-creative",
+  "tags": [
+    "image-editor",
+    "paint",
+    "photo"
+  ],
+  "license": "MIT",
+  "track": "commit",
+  "submittedBy": "fatestars-com",
+  "status": "active",
+  "recipe": {
+    "schemaVersion": 1,
+    "kind": "static",
+    "source": {
+      "type": "source"
+    },
+    "output": {
+      "dir": ".",
+      "entry": "index.html",
+      "spa": false
+    }
+  },
+  "subcategory": "图像编辑",
+  "meta": {
+    "stars": 3516,
+    "pushedAt": "2026-12-09T21:29:36Z",
+    "archived": false,
+    "refreshedAt": "2026-12-13"
+  }
+}

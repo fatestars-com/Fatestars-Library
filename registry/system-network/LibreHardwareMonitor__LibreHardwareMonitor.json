@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "LibreHardwareMonitor__LibreHardwareMonitor",
+  "name": "Libre Hardware Monitor",
+  "repo": "https://github.com/LibreHardwareMonitor/LibreHardwareMonitor",
+  "description": "监控 CPU、GPU、内存、硬盘温度与负载的硬件监测工具。",
+  "category": "system-network",
+  "tags": [
+    "hardware",
+    "monitor",
+    "temperature"
+  ],
+  "license": "MPL-2.0",
+  "track": "release",
+  "submittedBy": "fatestars-com",
+  "status": "active",
+  "recipe": {
+    "schemaVersion": 1,
+    "kind": "native",
+    "source": {
+      "type": "release-asset",
+      "assetPattern": "LibreHardwareMonitor.zip"
+    }
+  },
+  "subcategory": "系统监控",
+  "meta": {
+    "stars": 9624,
+    "pushedAt": "2026-12-10T13:32:33Z",
+    "archived": false,
+    "refreshedAt": "2026-12-13"
+  }
+}

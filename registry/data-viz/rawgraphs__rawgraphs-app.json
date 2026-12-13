@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "rawgraphs__rawgraphs-app",
+  "name": "RAWGraphs",
+  "repo": "https://github.com/rawgraphs/rawgraphs-app",
+  "description": "把表格数据快速变成可编辑矢量图表的可视化工具，粘贴 CSV 即可出图。",
+  "category": "data-viz",
+  "tags": [
+    "charts",
+    "csv",
+    "visualization"
+  ],
+  "license": "Apache-2.0",
+  "track": "commit",
+  "submittedBy": "fatestars-com",
+  "status": "active",
+  "recipe": {
+    "schemaVersion": 1,
+    "kind": "static",
+    "source": {
+      "type": "source"
+    },
+    "output": {
+      "dir": "build",
+      "entry": "index.html",
+      "spa": true
+    },
+    "install": [
+      "npm ci --no-audit --no-fund --legacy-peer-deps"
+    ],
+    "build": [
+      "npm run build"
+    ],
+    "toolchain": {
+      "node": ">=18"
+    }
+  },
+  "subcategory": "图表",
+  "meta": {
+    "stars": 9067,
+    "pushedAt": "2026-10-08T14:13:25Z",
+    "archived": false,
+    "refreshedAt": "2026-12-13"
+  }
+}

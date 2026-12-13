@@ -1,0 +1,13 @@
+{
+  "name": "fatestars-library",
+  "private": true,
+  "type": "module",
+  "description": "Fatestars component library registry",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "index": "node scripts/build-index.mjs",
+    "check": "node scripts/validate.mjs && node scripts/build-index.mjs --check",
+    "refresh": "node scripts/refresh-metadata.mjs"
+  }
+}

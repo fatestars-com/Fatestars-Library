@@ -1,0 +1,34 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "phetsims__build-a-molecule",
+  "name": "Build a Molecule",
+  "repo": "https://github.com/phetsims/build-a-molecule",
+  "description": "用原子搭建分子并学习化学式。上游已迁移源码，配方使用 PhET 官方英文版 1.0.27 并核对文件摘要。",
+  "category": "education",
+  "tags": [
+    "chemistry",
+    "simulation",
+    "science"
+  ],
+  "license": "GPL-3.0",
+  "track": "commit",
+  "submittedBy": "fatestars-com",
+  "status": "active",
+  "recipe": {
+    "schemaVersion": 1,
+    "kind": "static",
+    "source": { "type": "source" },
+    "build": [
+      "curl.exe -fLsS --retry 3 https://phet.colorado.edu/sims/html/build-a-molecule/1.0.27/build-a-molecule_en.html -o index.html",
+      "powershell.exe -NoProfile -NonInteractive -Command \"$ErrorActionPreference='Stop'; $html=[IO.File]::ReadAllText('index.html') -replace '(?m)^<script [^>]*static\\.cloudflareinsights\\.com/beacon\\.min\\.js[^>]*></script>\\r?\\n',''; $bytes=[Text.Encoding]::UTF8.GetBytes($html); $digest=[Security.Cryptography.SHA256]::Create().ComputeHash($bytes); if ([BitConverter]::ToString($digest).Replace('-','') -ne '2CCB13DC9393C78A658CAB7D6900DD9B760176444E149B134FE46F363D8D5692') { exit 1 }; [IO.File]::WriteAllBytes('index.html',$bytes)\""
+    ],
+    "output": { "dir": ".", "entry": "index.html", "spa": false }
+  },
+  "subcategory": "自然科学",
+  "meta": {
+    "stars": 8,
+    "pushedAt": "2026-10-09T15:12:01Z",
+    "archived": false,
+    "refreshedAt": "2026-12-13"
+  }
+}

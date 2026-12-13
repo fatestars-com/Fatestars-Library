@@ -1,0 +1,94 @@
+name: 校验组件提交
+
+on:
+  pull_request:
+    paths:
+      - "registry/**"
+      - "schema/**"
+      - "scripts/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Schema / 重复 / 元数据
+    runs-on: ubuntu-latest
+    outputs:
+      entries: ${{ steps.changed.outputs.entries }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - id: changed
+        name: 找出改动的条目
+        run: |
+          files=$(git diff --name-only --diff-filter=AM "origin/${{ github.base_ref }}...HEAD" -- 'registry/*.json' 'registry/**/*.json' | tr '\n' ',' | sed 's/,$//')
+          [[ "$files" =~ ^[A-Za-z0-9_.,/-]*$ ]] || exit 1
+          echo "entries=$files" >> "$GITHUB_OUTPUT"
+          echo "changed: $files"
+      - name: 校验改动的条目（含 GitHub 远程检查）
+        if: steps.changed.outputs.entries != ''
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ENTRIES: ${{ steps.changed.outputs.entries }}
+        run: |
+          IFS=, read -ra paths <<< "$ENTRIES"
+          node scripts/validate.mjs --remote "${paths[@]}"
+      - name: 校验全部条目（防止重复登记）
+        run: node scripts/validate.mjs
+
+  trial-build:
+    name: Windows 试构建 (${{ matrix.group }})
+    needs: validate
+    if: needs.validate.outputs.entries != ''
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [apps, dev-tools, education]
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: actions/setup-go@v7
+        with:
+          go-version: "1.23"
+          cache: false
+      - name: 按 recipe 试构建
+        shell: pwsh
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ENTRIES: ${{ needs.validate.outputs.entries }}
+          GROUP: ${{ matrix.group }}
+        run: |
+          $entries = @($env:ENTRIES -split ',' | Where-Object {
+            $category = ($_ -split '/')[1]
+            if ($env:GROUP -eq 'apps') { $category -notin @('dev-tools', 'education') }
+            else { $category -eq $env:GROUP }
+          })
+          if (!$entries.Count) { '[]' | Set-Content trial-results.json; exit 0 }
+          ./scripts/trial-build.ps1 -Entries $entries -Out trial-results.json
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: trial-results-${{ matrix.group }}
+          path: trial-results.json

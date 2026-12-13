@@ -1,0 +1,35 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "janhq__jan",
+  "name": "Jan",
+  "repo": "https://github.com/janhq/jan",
+  "description": "本地运行大模型的桌面客户端，离线可用，兼容 OpenAI 接口。",
+  "category": "ai-agents",
+  "tags": [
+    "llm",
+    "local-ai",
+    "chat"
+  ],
+  "license": "Apache-2.0",
+  "track": "release",
+  "submittedBy": "fatestars-com",
+  "status": "active",
+  "recipe": {
+    "schemaVersion": 1,
+    "kind": "native",
+    "source": {
+      "type": "release-asset",
+      "assetPattern": "Jan_*_x64-setup.exe"
+    },
+    "native": {
+      "installer": true
+    }
+  },
+  "subcategory": "本地模型",
+  "meta": {
+    "stars": 46641,
+    "pushedAt": "2026-11-23T07:01:13Z",
+    "archived": false,
+    "refreshedAt": "2026-12-13"
+  }
+}

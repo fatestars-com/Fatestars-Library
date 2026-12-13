@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "ollama__ollama",
+  "name": "Ollama",
+  "repo": "https://github.com/ollama/ollama",
+  "description": "在本机一键运行 Llama、Qwen、DeepSeek 等开源模型的命令行与服务。",
+  "category": "ai-agents",
+  "tags": [
+    "llm",
+    "local-ai",
+    "cli"
+  ],
+  "license": "MIT",
+  "track": "release",
+  "submittedBy": "fatestars-com",
+  "status": "active",
+  "recipe": {
+    "schemaVersion": 1,
+    "kind": "cli",
+    "source": {
+      "type": "release-asset",
+      "assetPattern": "ollama-windows-amd64.zip"
+    }
+  },
+  "subcategory": "本地模型",
+  "meta": {
+    "stars": 190074,
+    "pushedAt": "2026-12-13T08:14:30Z",
+    "archived": false,
+    "refreshedAt": "2026-12-13"
+  }
+}

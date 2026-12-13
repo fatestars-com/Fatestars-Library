@@ -1,0 +1,35 @@
+name: 每日刷新元数据
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: index
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: 刷新星标 / 最新版本 / 归档状态
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/refresh-metadata.mjs
+      - run: node scripts/build-index.mjs
+      - name: 提交
+        run: |
+          git config user.name "fatestars-bot"
+          git config user.email "bot@fatestars.com"
+          git add registry index.json
+          git diff --cached --quiet || git commit -m "chore: refresh metadata [skip ci]"
+          git push

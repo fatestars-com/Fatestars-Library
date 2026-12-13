@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "BurntSushi__ripgrep",
+  "name": "ripgrep",
+  "repo": "https://github.com/BurntSushi/ripgrep",
+  "description": "极快的递归文本搜索工具，可作为 CLI 组件在指定目录中检索内容。",
+  "category": "dev-tools",
+  "tags": [
+    "search",
+    "grep",
+    "cli"
+  ],
+  "license": "Unlicense",
+  "track": "release",
+  "submittedBy": "fatestars-com",
+  "status": "active",
+  "recipe": {
+    "schemaVersion": 1,
+    "kind": "cli",
+    "source": {
+      "type": "release-asset",
+      "assetPattern": "*x86_64-pc-windows-msvc.zip"
+    }
+  },
+  "subcategory": "代码搜索",
+  "meta": {
+    "stars": 71019,
+    "pushedAt": "2026-11-24T14:57:01Z",
+    "archived": false,
+    "refreshedAt": "2026-12-13"
+  }
+}

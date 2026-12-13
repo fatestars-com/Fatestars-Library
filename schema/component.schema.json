@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/fatestars-com/Fatestars-Library/main/schema/component.schema.json",
+  "title": "Fatestars 组件库条目",
+  "description": "Fatestars-Library 中一个 GitHub 项目的登记信息与构建配方（recipe）。文件路径必须为 registry/<category>/<owner>__<repo>.json。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "repo", "description", "category"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]+__[A-Za-z0-9_.-]+$",
+      "description": "<owner>__<repo>，与文件名一致"
+    },
+    "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "repo": {
+      "type": "string",
+      "pattern": "^https://github\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+    },
+    "description": { "type": "string", "minLength": 4, "maxLength": 280 },
+    "category": {
+      "enum": [
+        "productivity",
+        "docs-knowledge",
+        "data-viz",
+        "dev-tools",
+        "ai-agents",
+        "design-creative",
+        "media-entertainment",
+        "games",
+        "system-network",
+        "education"
+      ]
+    },
+    "subcategory": { "type": "string", "minLength": 1, "maxLength": 40 },
+    "tags": {
+      "type": "array",
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9+.#-]{0,31}$" }
+    },
+    "license": { "type": "string", "maxLength": 64 },
+    "track": { "enum": ["release", "commit"], "default": "release" },
+    "pinnedVersion": { "type": "string" },
+    "homepage": { "type": "string" },
+    "recipe": { "$ref": "#/$defs/recipe" },
+    "submittedBy": { "type": "string" },
+    "reason": { "type": "string", "maxLength": 500 },
+    "status": { "enum": ["needs-recipe", "pending-review", "active", "deprecated"] },
+    "meta": {
+      "type": "object",
+      "description": "由 refresh.yml 每日自动维护，请勿手动编辑",
+      "properties": {
+        "stars": { "type": "integer" },
+        "pushedAt": { "type": "string" },
+        "latestRelease": { "type": "string" },
+        "archived": { "type": "boolean" },
+        "refreshedAt": { "type": "string" }
+      }
+    }
+  },
+  "$defs": {
+    "commandList": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "recipe": {
+      "type": "object",
+      "description": "fatestars.recipe.json 结构。桌面端按 recipe 重放构建；缺省字段由桌面端补全。",
+      "properties": {
+        "schemaVersion": { "const": 1 },
+        "kind": { "enum": ["static", "service", "cli", "native"] },
+        "source": {
+          "type": "object",
+          "properties": {
+            "type": { "enum": ["source", "release-asset"] },
+            "assetPattern": { "type": "string", "description": "发布资产文件名通配符，如 *windows*x64*.zip" },
+            "ref": { "type": "string" }
+          }
+        },
+        "toolchain": {
+          "type": "object",
+          "properties": {
+            "node": { "type": "string" },
+            "python": { "type": "string" },
+            "go": { "type": "string" },
+            "rust": { "type": "string" },
+            "java": { "type": "string" },
+            "dotnet": { "type": "string" }
+          }
+        },
+        "install": { "$ref": "#/$defs/commandList" },
+        "build": { "$ref": "#/$defs/commandList" },
+        "output": {
+          "type": "object",
+          "properties": {
+            "dir": { "type": "string" },
+            "entry": { "type": "string" },
+            "spa": { "type": "boolean" }
+          }
+        },
+        "run": {
+          "type": "object",
+          "properties": {
+            "command": { "type": "string" },
+            "readyPath": { "type": "string" },
+            "env": { "type": "object", "additionalProperties": { "type": "string" } }
+          }
+        },
+        "cli": {
+          "type": "object",
+          "properties": {
+            "command": { "type": "string" },
+            "args": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "native": {
+          "type": "object",
+          "properties": {
+            "exe": { "type": "string" },
+            "installer": { "type": "boolean" }
+          }
+        },
+        "interface": {
+          "type": "object",
+          "properties": {
+            "inputs": { "type": "array" },
+            "outputs": { "type": "array" },
+            "actions": { "type": "array" }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "kind": { "const": "service" } }, "required": ["kind"] },
+          "then": { "required": ["run"] }
+        }
+      ]
+    }
+  }
+}

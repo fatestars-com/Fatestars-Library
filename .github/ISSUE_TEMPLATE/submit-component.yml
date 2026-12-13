@@ -1,0 +1,32 @@
+name: 推荐组件
+description: 推荐一个好用的 GitHub 项目进入 Fatestars 组件库
+title: "Add component: "
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢推荐！只填仓库地址也可以，机器人会标记为「待认领」，社区成员可以在 Fatestars 桌面端让 AI 构建成功后补全配方。
+        如果你是在桌面端点击「提交到组件库」打开的这个页面，下面的条目 JSON 已经自动填好了，直接提交即可。
+  - type: input
+    id: repo
+    attributes:
+      label: GitHub 仓库地址
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: 推荐理由
+      description: 它解决什么问题？为什么适合放在画板里使用？
+    validations:
+      required: false
+  - type: textarea
+    id: entry
+    attributes:
+      label: 组件条目 JSON（可选）
+      description: 符合 schema/component.schema.json 的条目，包含 recipe 时会自动生成 PR。
+      render: json
+    validations:
+      required: false

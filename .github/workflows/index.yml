@@ -1,0 +1,103 @@
+name: 重建索引
+
+# Runs on every merge to main: re-verifies changed entries on Windows, records the result in
+# status/verified.json and regenerates index.json (the file the desktop app downloads).
+on:
+  push:
+    branches: [main]
+    paths:
+      - "registry/**"
+      - "schema/**"
+      - "scripts/build-index.mjs"
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "重新试构建全部条目"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: index
+  cancel-in-progress: false
+
+jobs:
+  changed:
+    runs-on: ubuntu-latest
+    outputs:
+      entries: ${{ steps.c.outputs.entries }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+      - id: c
+        run: |
+          if [ "${{ inputs.full }}" = "true" ]; then
+            files=$(find registry -name '*.json' | sort | tr '\n' ',' | sed 's/,$//')
+          else
+            files=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'registry/**/*.json' | tr '\n' ',' | sed 's/,$//')
+          fi
+          echo "entries=$files" >> "$GITHUB_OUTPUT"
+
+  trial-build:
+    needs: changed
+    if: needs.changed.outputs.entries != ''
+    runs-on: windows-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: actions/setup-go@v7
+        with:
+          go-version: "1.23"
+          cache: false
+      - name: 试构建
+        shell: pwsh
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ENTRIES: ${{ needs.changed.outputs.entries }}
+        run: ./scripts/trial-build.ps1 -Entries $env:ENTRIES -Out trial-results.json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: trial-results
+          path: trial-results.json
+
+  index:
+    permissions:
+      contents: write
+    needs: [changed, trial-build]
+    if: always() && needs.changed.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - uses: actions/download-artifact@v8
+        if: needs.trial-build.result == 'success'
+        with:
+          name: trial-results
+      - name: 记录试构建结果
+        run: node scripts/record-verified.mjs trial-results.json
+      - name: 生成 index.json
+        run: node scripts/build-index.mjs
+      - name: 提交
+        run: |
+          git config user.name "fatestars-bot"
+          git config user.email "bot@fatestars.com"
+          git add index.json status/verified.json
+          git diff --cached --quiet || git commit -m "chore: rebuild index [skip ci]"
+          git push

@@ -1,0 +1,701 @@
+{
+  "schemaVersion": 1,
+  "name": "Fatestars-Library",
+  "repo": "https://github.com/fatestars-com/Fatestars-Library",
+  "categories": [
+    {
+      "id": "productivity",
+      "label": "效率工具",
+      "count": 2
+    },
+    {
+      "id": "docs-knowledge",
+      "label": "文档与知识",
+      "count": 2
+    },
+    {
+      "id": "data-viz",
+      "label": "数据与可视化",
+      "count": 2
+    },
+    {
+      "id": "dev-tools",
+      "label": "开发工具",
+      "count": 2
+    },
+    {
+      "id": "ai-agents",
+      "label": "AI 与智能体",
+      "count": 2
+    },
+    {
+      "id": "design-creative",
+      "label": "设计与创意",
+      "count": 2
+    },
+    {
+      "id": "media-entertainment",
+      "label": "媒体与娱乐",
+      "count": 1
+    },
+    {
+      "id": "games",
+      "label": "游戏",
+      "count": 2
+    },
+    {
+      "id": "system-network",
+      "label": "系统与网络",
+      "count": 2
+    },
+    {
+      "id": "education",
+      "label": "教育与学习",
+      "count": 2
+    }
+  ],
+  "total": 19,
+  "components": [
+    {
+      "id": "ollama__ollama",
+      "name": "Ollama",
+      "repo": "https://github.com/ollama/ollama",
+      "description": "在本机一键运行 Llama、Qwen、DeepSeek 等开源模型的命令行与服务。",
+      "category": "ai-agents",
+      "subcategory": "本地模型",
+      "tags": [
+        "llm",
+        "local-ai",
+        "cli"
+      ],
+      "license": "MIT",
+      "track": "release",
+      "kind": "cli",
+      "status": "active",
+      "verified": false,
+      "stars": 190074,
+      "pushedAt": "2026-12-13T08:14:30Z",
+      "archived": false,
+      "recipe": {
+        "schemaVersion": 1,
+        "kind": "cli",
+        "source": {
+          "type": "release-asset",
+          "assetPattern": "ollama-windows-amd64.zip"
+        }
+      },
+      "path": "registry/ai-agents/ollama__ollama.json"
+    },
+    {
+      "id": "janhq__jan",
+      "name": "Jan",
+      "repo": "https://github.com/janhq/jan",
+      "description": "本地运行大模型的桌面客户端，离线可用，兼容 OpenAI 接口。",
+      "category": "ai-agents",
+      "subcategory": "本地模型",
+      "tags": [
+        "llm",
+        "local-ai",
+        "chat"
+      ],
+      "license": "Apache-2.0",
+      "track": "release",
+      "kind": "native",
+      "status": "active",
+      "verified": false,
+      "stars": 46641,
+      "pushedAt": "2026-11-23T07:01:13Z",
+      "archived": false,
+      "recipe": {
+        "schemaVersion": 1,
+        "kind": "native",
+        "source": {
+          "type": "release-asset",
+          "assetPattern": "Jan_*_x64-setup.exe"
+        },
+        "native": {
+          "installer": true
+        }
+      },
+      "path": "registry/ai-agents/janhq__jan.json"
+    },
+    {
+      "id": "jqlang__jq",
+      "name": "jq",
+      "repo": "https://github.com/jqlang/jq",
+      "description": "轻量的命令行 JSON 处理器，可作为数据管道组件对上游 JSON 做过滤与变换。",
+      "category": "data-viz",
+      "subcategory": "数据处理",
+      "tags": [
+        "json",
+        "cli",
+        "data"
+      ],
+      "license": "MIT",
+      "track": "release",
+      "kind": "cli",
+      "status": "active",
+      "verified": false,
+      "stars": 36642,
+      "pushedAt": "2026-12-11T07:58:59Z",
+      "archived": false,
+      "recipe": {
+        "schemaVersion": 1,
+        "kind": "cli",
+        "source": {
+          "type": "release-asset",
+          "assetPattern": "jq-windows-amd64.exe"
+        }
+      },
+      "path": "registry/data-viz/jqlang__jq.json"
+    },
+    {
+      "id": "rawgraphs__rawgraphs-app",
+      "name": "RAWGraphs",
+      "repo": "https://github.com/rawgraphs/rawgraphs-app",
+      "description": "把表格数据快速变成可编辑矢量图表的可视化工具，粘贴 CSV 即可出图。",
+      "category": "data-viz",
+      "subcategory": "图表",
+      "tags": [
+        "charts",
+        "csv",
+        "visualization"
+      ],
+      "license": "Apache-2.0",
+      "track": "commit",
+      "kind": "static",
+      "status": "active",
+      "verified": false,
+      "stars": 9067,
+      "pushedAt": "2026-10-08T14:13:25Z",
+      "archived": false,
+      "recipe": {
+        "schemaVersion": 1,
+        "kind": "static",
+        "source": {
+          "type": "source"
+        },
+        "output": {
+          "dir": "build",
+          "entry": "index.html",
+          "spa": true
+        },
+        "install": [
+          "npm ci --no-audit --no-fund --legacy-peer-deps"
+        ],
+        "build": [
+          "npm run build"
+        ],
+        "toolchain": {
+          "node": ">=18"
+        }
+      },
+      "path": "registry/data-viz/rawgraphs__rawgraphs-app.json"
+    },
+    {
+      "id": "jgraph__drawio-desktop",
+      "name": "draw.io",
+      "repo": "https://github.com/jgraph/drawio-desktop",
+      "description": "专业的流程图与架构图绘制工具，离线桌面版。",
+      "category": "design-creative",
+      "subcategory": "流程图",
+      "tags": [
+        "diagram",
+        "flowchart",
+        "uml"
+      ],
+      "license": "GPL-3.0",
+      "track": "release",
+      "kind": "native",
+      "status": "active",
+      "verified": false,
+      "stars": 64411,
+      "pushedAt": "2026-12-03T08:36:01Z",
+      "archived": false,
+      "recipe": {
+        "schemaVersion": 1,
+        "kind": "native",
+        "source": {
+          "type": "release-asset",
+          "assetPattern": "draw.io-*-windows.zip"
+        }
+      },
+      "path": "registry/design-creative/jgraph__drawio-desktop.json"
+    },
+    {
+      "id": "viliusle__miniPaint",
+      "name": "miniPaint",
+      "repo": "https://github.com/viliusle/miniPaint",
+      "description": "在线图像编辑器，支持图层、滤镜与常用绘图工具，无需安装即可使用。",
+      "category": "design-creative",
+      "subcategory": "图像编辑",
+      "tags": [
+        "image-editor",
+        "paint",
+        "photo"
+      ],
+      "license": "MIT",
+      "track": "commit",
+      "kind": "static",
+      "status": "active",
+      "verified": false,
+      "stars": 3516,
+      "pushedAt": "2026-12-09T21:29:36Z",
+      "archived": false,
+      "recipe": {
+        "schemaVersion": 1,
+        "kind": "static",
+        "source": {
+          "type": "source"
+        },
+        "output": {
+          "dir": ".",
+          "entry": "index.html",
+          "spa": false
+        }
+      },
+      "path": "registry/design-creative/viliusle__miniPaint.json"
+    },
+    {
+      "id": "BurntSushi__ripgrep",
+      "name": "ripgrep",
+      "repo": "https://github.com/BurntSushi/ripgrep",
+      "description": "极快的递归文本搜索工具，可作为 CLI 组件在指定目录中检索内容。",
+      "category": "dev-tools",
+      "subcategory": "代码搜索",
+      "tags": [
+        "search",
+        "grep",
+        "cli"
+      ],
+      "license": "Unlicense",
+      "track": "release",
+      "kind": "cli",
+      "status": "active",
+      "verified": false,
+      "stars": 71019,
+      "pushedAt": "2026-11-24T14:57:01Z",
+      "archived": false,
+      "recipe": {
+        "schemaVersion": 1,
+        "kind": "cli",
+        "source": {
+          "type": "release-asset",
+          "assetPattern": "*x86_64-pc-windows-msvc.zip"
+        }
+      },
+      "path": "registry/dev-tools/BurntSushi__ripgrep.json"
+    },
+    {
+      "id": "CorentinTh__it-tools",
+      "name": "IT Tools",
+      "repo": "https://github.com/CorentinTh/it-tools",
+      "description": "面向开发者的实用小工具合集：编码转换、哈希、UUID、正则、JWT 解析等。",
+      "category": "dev-tools",
+      "subcategory": "工具集",
+      "tags": [
+        "toolbox",
+        "encoder",
+        "developer"
+      ],
+      "license": "GPL-3.0",
+      "track": "commit",
+      "kind": "static",
+      "status": "active",
+      "verified": false,
+      "stars": 41492,
+      "pushedAt": "2026-12-10T00:59:13Z",
+      "archived": false,
+      "recipe": {
+        "schemaVersion": 1,
+        "kind": "static",
+        "source": {
+          "type": "source"
+        },
+        "output": {
+          "dir": "dist",
+          "entry": "index.html",
+          "spa": true
+        },
+        "install": [
+          "npx --yes pnpm@9 install --no-frozen-lockfile"
+        ],
+        "build": [
+          "npx --yes pnpm@9 exec vite build"
+        ],
+        "toolchain": {
+          "node": ">=18"
+        }
+      },
+      "path": "registry/dev-tools/CorentinTh__it-tools.json"
+    },
+    {
+      "id": "hakimel__reveal.js",
+      "name": "reveal.js",
+      "repo": "https://github.com/hakimel/reveal.js",
+      "description": "用 HTML 制作演示文稿的框架，自带示例幻灯片，可直接在画板中放映。",
+      "category": "docs-knowledge",
+      "subcategory": "演示",
+      "tags": [
+        "presentation",
+        "slides",
+        "html"
+      ],
+      "license": "MIT",
+      "track": "commit",
+      "kind": "static",
+      "status": "active",
+      "verified": false,
+      "stars": 72757,
+      "pushedAt": "2026-09-30T19:38:13Z",
+      "archived": false,
+      "recipe": {
+        "schemaVersion": 1,
+        "kind": "static",
+        "source": {
+          "type": "source"
+        },
+        "output": {
+          "dir": ".",
+          "entry": "index.html",
+          "spa": false
+        }
+      },
+      "path": "registry/docs-knowledge/hakimel__reveal.js.json"
+    },
+    {
+      "id": "TriliumNext__Trilium",
+      "name": "Trilium Notes",
+      "repo": "https://github.com/TriliumNext/Trilium",
+      "description": "层级化的个人知识库，支持富文本、代码笔记、关系图与脚本扩展。",
+      "category": "docs-knowledge",
+      "subcategory": "笔记",
+      "tags": [
+        "notes",
+        "knowledge-base",
+        "wiki"
+      ],
+      "license": "AGPL-3.0",
+      "track": "release",
+      "kind": "native",
+      "status": "active",
+      "verified": false,
+      "stars": 39451,
+      "pushedAt": "2026-12-13T10:05:39Z",
+      "archived": false,
+      "recipe": {
+        "schemaVersion": 1,
+        "kind": "native",
+        "source": {
+          "type": "release-asset",
+          "assetPattern": "TriliumNotes-*-windows-x64.zip"
+        }
+      },
+      "path": "registry/docs-knowledge/TriliumNext__Trilium.json"
+    },
+    {
+      "id": "algorithm-visualizer__algorithm-visualizer",
+      "name": "Algorithm Visualizer",
+      "repo": "https://github.com/algorithm-visualizer/algorithm-visualizer",
+      "description": "交互式算法可视化平台，边看代码边看动画理解算法。",
+      "category": "education",
+      "subcategory": "编程",
+      "tags": [
+        "algorithms",
+        "visualization",
+        "learning"
+      ],
+      "license": "MIT",
+      "track": "commit",
+      "kind": "static",
+      "status": "active",
+      "verified": false,
+      "stars": 49747,
+      "pushedAt": "2024-06-09T06:54:22Z",
+      "archived": false,
+      "recipe": {
+        "schemaVersion": 1,
+        "kind": "static",
+        "source": {
+          "type": "source"
+        },
+        "output": {
+          "dir": "build",
+          "entry": "index.html",
+          "spa": true
+        },
+        "install": [
+          "npm pkg delete dependencies.node-sass",
+          "npm pkg set dependencies.sass=1.77.8 dependencies.react-scripts=3.4.4",
+          "npm install --package-lock=false --no-audit --no-fund --legacy-peer-deps"
+        ],
+        "build": [
+          "set \"CI=false\" && set \"NODE_OPTIONS=--openssl-legacy-provider\" && npm run build"
+        ],
+        "toolchain": {
+          "node": ">=18"
+        }
+      },
+      "path": "registry/education/algorithm-visualizer__algorithm-visualizer.json"
+    },
+    {
+      "id": "phetsims__build-a-molecule",
+      "name": "Build a Molecule",
+      "repo": "https://github.com/phetsims/build-a-molecule",
+      "description": "用原子搭建分子并学习化学式。上游已迁移源码，配方使用 PhET 官方英文版 1.0.27 并核对文件摘要。",
+      "category": "education",
+      "subcategory": "自然科学",
+      "tags": [
+        "chemistry",
+        "simulation",
+        "science"
+      ],
+      "license": "GPL-3.0",
+      "track": "commit",
+      "kind": "static",
+      "status": "active",
+      "verified": false,
+      "stars": 8,
+      "pushedAt": "2026-10-09T15:12:01Z",
+      "archived": false,
+      "recipe": {
+        "schemaVersion": 1,
+        "kind": "static",
+        "source": {
+          "type": "source"
+        },
+        "build": [
+          "curl.exe -fLsS --retry 3 https://phet.colorado.edu/sims/html/build-a-molecule/1.0.27/build-a-molecule_en.html -o index.html",
+          "powershell.exe -NoProfile -NonInteractive -Command \"$ErrorActionPreference='Stop'; $html=[IO.File]::ReadAllText('index.html') -replace '(?m)^<script [^>]*static\\.cloudflareinsights\\.com/beacon\\.min\\.js[^>]*></script>\\r?\\n',''; $bytes=[Text.Encoding]::UTF8.GetBytes($html); $digest=[Security.Cryptography.SHA256]::Create().ComputeHash($bytes); if ([BitConverter]::ToString($digest).Replace('-','') -ne '2CCB13DC9393C78A658CAB7D6900DD9B760176444E149B134FE46F363D8D5692') { exit 1 }; [IO.File]::WriteAllBytes('index.html',$bytes)\""
+        ],
+        "output": {
+          "dir": ".",
+          "entry": "index.html",
+          "spa": false
+        }
+      },
+      "path": "registry/education/phetsims__build-a-molecule.json"
+    },
+    {
+      "id": "gabrielecirulli__2048",
+      "name": "2048",
+      "repo": "https://github.com/gabrielecirulli/2048",
+      "description": "经典数字合成益智游戏，滑动方块合成 2048。",
+      "category": "games",
+      "subcategory": "益智",
+      "tags": [
+        "puzzle",
+        "casual",
+        "html5"
+      ],
+      "license": "MIT",
+      "track": "commit",
+      "kind": "static",
+      "status": "active",
+      "verified": false,
+      "stars": 13529,
+      "pushedAt": "2024-10-24T13:06:19Z",
+      "archived": false,
+      "recipe": {
+        "schemaVersion": 1,
+        "kind": "static",
+        "source": {
+          "type": "source"
+        },
+        "output": {
+          "dir": ".",
+          "entry": "index.html",
+          "spa": false
+        }
+      },
+      "path": "registry/games/gabrielecirulli__2048.json"
+    },
+    {
+      "id": "Hextris__hextris",
+      "name": "Hextris",
+      "repo": "https://github.com/Hextris/hextris",
+      "description": "受俄罗斯方块启发的六边形快节奏益智游戏。",
+      "category": "games",
+      "subcategory": "益智",
+      "tags": [
+        "puzzle",
+        "arcade",
+        "html5"
+      ],
+      "license": "GPL-3.0",
+      "track": "commit",
+      "kind": "static",
+      "status": "active",
+      "verified": false,
+      "stars": 2453,
+      "pushedAt": "2023-05-13T16:26:15Z",
+      "archived": false,
+      "recipe": {
+        "schemaVersion": 1,
+        "kind": "static",
+        "source": {
+          "type": "source"
+        },
+        "output": {
+          "dir": ".",
+          "entry": "index.html",
+          "spa": false
+        }
+      },
+      "path": "registry/games/Hextris__hextris.json"
+    },
+    {
+      "id": "yt-dlp__yt-dlp",
+      "name": "yt-dlp",
+      "repo": "https://github.com/yt-dlp/yt-dlp",
+      "description": "功能强大的音视频下载命令行工具，支持上千个站点。",
+      "category": "media-entertainment",
+      "subcategory": "媒体工具",
+      "tags": [
+        "video",
+        "downloader",
+        "cli"
+      ],
+      "license": "Unlicense",
+      "track": "release",
+      "kind": "cli",
+      "status": "active",
+      "verified": false,
+      "stars": 215165,
+      "pushedAt": "2026-12-13T11:57:05Z",
+      "archived": false,
+      "recipe": {
+        "schemaVersion": 1,
+        "kind": "cli",
+        "source": {
+          "type": "release-asset",
+          "assetPattern": "yt-dlp.exe"
+        }
+      },
+      "path": "registry/media-entertainment/yt-dlp__yt-dlp.json"
+    },
+    {
+      "id": "AppFlowy-IO__AppFlowy",
+      "name": "AppFlowy",
+      "repo": "https://github.com/AppFlowy-IO/AppFlowy",
+      "description": "开源的 Notion 替代品，集文档、看板、数据库于一体，数据完全掌握在自己手里。",
+      "category": "productivity",
+      "subcategory": "项目管理",
+      "tags": [
+        "notes",
+        "kanban",
+        "notion-alternative"
+      ],
+      "license": "AGPL-3.0",
+      "track": "release",
+      "kind": "native",
+      "status": "active",
+      "verified": false,
+      "stars": 80355,
+      "pushedAt": "2026-12-11T08:25:22Z",
+      "archived": false,
+      "recipe": {
+        "schemaVersion": 1,
+        "kind": "native",
+        "source": {
+          "type": "release-asset",
+          "assetPattern": "*windows*x86_64*.zip"
+        }
+      },
+      "path": "registry/productivity/AppFlowy-IO__AppFlowy.json"
+    },
+    {
+      "id": "ShareX__ShareX",
+      "name": "ShareX",
+      "repo": "https://github.com/ShareX/ShareX",
+      "description": "免费开源的截图、录屏与文件分享工具，支持丰富的标注与自动化工作流。",
+      "category": "productivity",
+      "subcategory": "截图",
+      "tags": [
+        "screenshot",
+        "screen-recorder",
+        "upload"
+      ],
+      "license": "GPL-3.0",
+      "track": "release",
+      "kind": "native",
+      "status": "active",
+      "verified": false,
+      "stars": 42176,
+      "pushedAt": "2026-12-12T06:26:52Z",
+      "archived": false,
+      "recipe": {
+        "schemaVersion": 1,
+        "kind": "native",
+        "native": {
+          "exe": "ShareX.exe"
+        },
+        "source": {
+          "type": "release-asset",
+          "assetPattern": "*portable*.zip"
+        }
+      },
+      "path": "registry/productivity/ShareX__ShareX.json"
+    },
+    {
+      "id": "localsend__localsend",
+      "name": "LocalSend",
+      "repo": "https://github.com/localsend/localsend",
+      "description": "局域网内跨平台传文件，无需互联网与账号，开箱即用。",
+      "category": "system-network",
+      "subcategory": "文件传输",
+      "tags": [
+        "file-transfer",
+        "lan",
+        "airdrop-alternative"
+      ],
+      "license": "Apache-2.0",
+      "track": "release",
+      "kind": "native",
+      "status": "active",
+      "verified": false,
+      "stars": 103687,
+      "pushedAt": "2026-12-12T22:11:12Z",
+      "archived": false,
+      "recipe": {
+        "schemaVersion": 1,
+        "kind": "native",
+        "source": {
+          "type": "release-asset",
+          "assetPattern": "*windows-x86-64.zip"
+        }
+      },
+      "path": "registry/system-network/localsend__localsend.json"
+    },
+    {
+      "id": "LibreHardwareMonitor__LibreHardwareMonitor",
+      "name": "Libre Hardware Monitor",
+      "repo": "https://github.com/LibreHardwareMonitor/LibreHardwareMonitor",
+      "description": "监控 CPU、GPU、内存、硬盘温度与负载的硬件监测工具。",
+      "category": "system-network",
+      "subcategory": "系统监控",
+      "tags": [
+        "hardware",
+        "monitor",
+        "temperature"
+      ],
+      "license": "MPL-2.0",
+      "track": "release",
+      "kind": "native",
+      "status": "active",
+      "verified": false,
+      "stars": 9624,
+      "pushedAt": "2026-12-10T13:32:33Z",
+      "archived": false,
+      "recipe": {
+        "schemaVersion": 1,
+        "kind": "native",
+        "source": {
+          "type": "release-asset",
+          "assetPattern": "LibreHardwareMonitor.zip"
+        }
+      },
+      "path": "registry/system-network/LibreHardwareMonitor__LibreHardwareMonitor.json"
+    }
+  ]
+}

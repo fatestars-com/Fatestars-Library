@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schema/component.schema.json",
+  "id": "algorithm-visualizer__algorithm-visualizer",
+  "name": "Algorithm Visualizer",
+  "repo": "https://github.com/algorithm-visualizer/algorithm-visualizer",
+  "description": "交互式算法可视化平台，边看代码边看动画理解算法。",
+  "category": "education",
+  "tags": [
+    "algorithms",
+    "visualization",
+    "learning"
+  ],
+  "license": "MIT",
+  "track": "commit",
+  "submittedBy": "fatestars-com",
+  "status": "active",
+  "recipe": {
+    "schemaVersion": 1,
+    "kind": "static",
+    "source": {
+      "type": "source"
+    },
+    "output": {
+      "dir": "build",
+      "entry": "index.html",
+      "spa": true
+    },
+    "install": [
+      "npm pkg delete dependencies.node-sass",
+      "npm pkg set dependencies.sass=1.77.8 dependencies.react-scripts=3.4.4",
+      "npm install --package-lock=false --no-audit --no-fund --legacy-peer-deps"
+    ],
+    "build": [
+      "set \"CI=false\" && set \"NODE_OPTIONS=--openssl-legacy-provider\" && npm run build"
+    ],
+    "toolchain": {
+      "node": ">=18"
+    }
+  },
+  "subcategory": "编程",
+  "meta": {
+    "stars": 49747,
+    "pushedAt": "2024-06-09T06:54:22Z",
+    "archived": false,
+    "refreshedAt": "2026-12-13"
+  }
+}
