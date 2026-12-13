@@ -48,9 +48,13 @@ jobs:
         run: node scripts/validate.mjs
 
   trial-build:
-    name: Windows 试构建
+    name: Windows 试构建 (${{ matrix.group }})
     needs: validate
     if: needs.validate.outputs.entries != ''
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [apps, dev-tools, education]
     runs-on: windows-latest
     timeout-minutes: 60
     steps:
@@ -74,9 +78,17 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ENTRIES: ${{ needs.validate.outputs.entries }}
-        run: ./scripts/trial-build.ps1 -Entries $env:ENTRIES -Out trial-results.json
+          GROUP: ${{ matrix.group }}
+        run: |
+          $entries = @($env:ENTRIES -split ',' | Where-Object {
+            $category = ($_ -split '/')[1]
+            if ($env:GROUP -eq 'apps') { $category -notin @('dev-tools', 'education') }
+            else { $category -eq $env:GROUP }
+          })
+          if (!$entries.Count) { '[]' | Set-Content trial-results.json; exit 0 }
+          ./scripts/trial-build.ps1 -Entries $entries -Out trial-results.json
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: trial-results
+          name: trial-results-${{ matrix.group }}
           path: trial-results.json

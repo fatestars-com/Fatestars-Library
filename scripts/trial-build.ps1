@@ -128,7 +128,10 @@ foreach ($rel in ($Entries -split ",") | Where-Object { $_ -and $_.Trim() }) {
         if ((Get-AuthenticodeSignature -LiteralPath $dl).Status -ne "Valid") { throw "安装程序没有有效签名" }
         $msg = "安装包已下载并校验（不在 CI 中执行安装）"
       } else {
-        $exe = Get-ChildItem -Path $app -Recurse -File -Filter *.exe | Where-Object { $_.Name -notmatch "unins|crash|update" } | Sort-Object Length -Descending | Select-Object -First 1
+        $expected = if ($recipe.native.exe) { [IO.Path]::GetFileName($recipe.native.exe) } else { $null }
+        $exe = Get-ChildItem -Path $app -Recurse -File -Filter *.exe |
+          Where-Object { $_.Name -notmatch "unins|crash|update" -and (!$expected -or $_.Name -eq $expected) } |
+          Sort-Object @{ Expression = { $_.BaseName -eq $name }; Descending = $true }, @{ Expression = "Length"; Descending = $true } | Select-Object -First 1
         if (-not $exe) { throw "发布包中没有可执行文件" }
         $signature = Get-AuthenticodeSignature -LiteralPath $exe.FullName
         if ($signature.Status -ne "Valid" -and ($signature.Status -ne "NotSigned" -or !$asset.digest)) { throw "未能确认程序完整性" }

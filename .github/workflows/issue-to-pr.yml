@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   convert:
-    if: contains(github.event.issue.labels.*.name, 'submission')
+    if: contains(github.event.issue.labels.*.name, 'submission') || contains(github.event.issue.body, '### GitHub 仓库地址')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -43,9 +43,12 @@ jobs:
           git push -f origin "$branch"
           existing=$(gh pr list --head "$branch" --json number --jq '.[0].number')
           if [ -z "$existing" ]; then
-            url=$(gh pr create --head "$branch" --base main \
+            if ! url=$(gh pr create --head "$branch" --base main \
               --title "Add component: ${{ steps.parse.outputs.id }}" \
-              --body "由 #${{ github.event.issue.number }} 自动生成。Closes #${{ github.event.issue.number }}")
+              --body "由 #${{ github.event.issue.number }} 自动生成。Closes #${{ github.event.issue.number }}"); then
+              gh issue comment ${{ github.event.issue.number }} --body "条目已写入分支。自动创建 PR 未成功，维护者可在此检查并提交 https://github.com/${{ github.repository }}/compare/main...$branch?expand=1"
+              exit 0
+            fi
           else
             url="https://github.com/${{ github.repository }}/pull/$existing"
           fi

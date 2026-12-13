@@ -425,7 +425,9 @@
           "spa": true
         },
         "install": [
-          "npm install --no-audit --no-fund --legacy-peer-deps"
+          "npm pkg delete dependencies.node-sass",
+          "npm pkg set dependencies.sass=1.77.8 dependencies.react-scripts=3.4.4",
+          "npm install --package-lock=false --no-audit --no-fund --legacy-peer-deps"
         ],
         "build": [
           "set \"CI=false\" && set \"NODE_OPTIONS=--openssl-legacy-provider\" && npm run build"
@@ -440,7 +442,7 @@
       "id": "phetsims__build-a-molecule",
       "name": "Build a Molecule",
       "repo": "https://github.com/phetsims/build-a-molecule",
-      "description": "PhET 互动科学模拟：用原子搭建分子，学习化学式与分子结构。",
+      "description": "用原子搭建分子并学习化学式。上游已迁移源码，配方使用 PhET 官方英文版 1.0.27 并核对文件摘要。",
       "category": "education",
       "subcategory": "自然科学",
       "tags": [
@@ -450,12 +452,28 @@
       ],
       "license": "GPL-3.0",
       "track": "commit",
-      "kind": null,
-      "status": "needs-recipe",
+      "kind": "static",
+      "status": "active",
       "verified": false,
       "stars": 8,
       "pushedAt": "2026-10-09T15:12:01Z",
       "archived": false,
+      "recipe": {
+        "schemaVersion": 1,
+        "kind": "static",
+        "source": {
+          "type": "source"
+        },
+        "build": [
+          "curl.exe -fLsS --retry 3 https://phet.colorado.edu/sims/html/build-a-molecule/1.0.27/build-a-molecule_en.html -o index.html",
+          "powershell.exe -NoProfile -NonInteractive -Command \"if ((Get-FileHash -Algorithm SHA256 -LiteralPath index.html).Hash -ne 'F5DC084FE01488F05B0ED928DF5094891E90308B705F8887CE4369B67CB0909A') { exit 1 }\""
+        ],
+        "output": {
+          "dir": ".",
+          "entry": "index.html",
+          "spa": false
+        }
+      },
       "path": "registry/education/phetsims__build-a-molecule.json"
     },
     {
@@ -609,6 +627,9 @@
       "recipe": {
         "schemaVersion": 1,
         "kind": "native",
+        "native": {
+          "exe": "ShareX.exe"
+        },
         "source": {
           "type": "release-asset",
           "assetPattern": "*portable*.zip"

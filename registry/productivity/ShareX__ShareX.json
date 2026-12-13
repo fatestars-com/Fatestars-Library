@@ -17,6 +17,7 @@
   "recipe": {
     "schemaVersion": 1,
     "kind": "native",
+    "native": { "exe": "ShareX.exe" },
     "source": {
       "type": "release-asset",
       "assetPattern": "*portable*.zip"

@@ -26,7 +26,9 @@
       "spa": true
     },
     "install": [
-      "npm install --no-audit --no-fund --legacy-peer-deps"
+      "npm pkg delete dependencies.node-sass",
+      "npm pkg set dependencies.sass=1.77.8 dependencies.react-scripts=3.4.4",
+      "npm install --package-lock=false --no-audit --no-fund --legacy-peer-deps"
     ],
     "build": [
       "set \"CI=false\" && set \"NODE_OPTIONS=--openssl-legacy-provider\" && npm run build"
