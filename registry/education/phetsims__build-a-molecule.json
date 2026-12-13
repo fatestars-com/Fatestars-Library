@@ -20,7 +20,7 @@
     "source": { "type": "source" },
     "build": [
       "curl.exe -fLsS --retry 3 https://phet.colorado.edu/sims/html/build-a-molecule/1.0.27/build-a-molecule_en.html -o index.html",
-      "powershell.exe -NoProfile -NonInteractive -Command \"$ErrorActionPreference='Stop'; $digest=[Security.Cryptography.SHA256]::Create().ComputeHash([IO.File]::ReadAllBytes('index.html')); if ([BitConverter]::ToString($digest).Replace('-','') -ne 'F5DC084FE01488F05B0ED928DF5094891E90308B705F8887CE4369B67CB0909A') { exit 1 }\""
+      "powershell.exe -NoProfile -NonInteractive -Command \"$ErrorActionPreference='Stop'; $html=[IO.File]::ReadAllText('index.html') -replace '(?m)^<script [^>]*static\\.cloudflareinsights\\.com/beacon\\.min\\.js[^>]*></script>\\r?\\n',''; $bytes=[Text.Encoding]::UTF8.GetBytes($html); $digest=[Security.Cryptography.SHA256]::Create().ComputeHash($bytes); if ([BitConverter]::ToString($digest).Replace('-','') -ne '2CCB13DC9393C78A658CAB7D6900DD9B760176444E149B134FE46F363D8D5692') { exit 1 }; [IO.File]::WriteAllBytes('index.html',$bytes)\""
     ],
     "output": { "dir": ".", "entry": "index.html", "spa": false }
   },
